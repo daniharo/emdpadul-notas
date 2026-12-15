@@ -15,8 +15,12 @@ const getCachedParsedCSV = unstable_cache(
   { revalidate: 3600 },
 );
 
-export default async function Notas({ params }: { params: { code: string } }) {
-  const code = params.code;
+export default async function Notas({
+  params,
+}: {
+  params: Promise<{ code: string }>;
+}) {
+  const { code } = await params;
 
   const parsed = await getCachedParsedCSV();
 
