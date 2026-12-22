@@ -12,7 +12,7 @@ const getCachedParsedCSV = unstable_cache(
     return parse(data, { header: true });
   },
   ["csv_notas"],
-  { revalidate: 3600 },
+  { revalidate: 300 },
 );
 
 export default async function Notas({
